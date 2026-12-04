@@ -1,0 +1,50 @@
+# V1.2 beta - HongGuo + FanQie (APK static analysis; not device tested)
+# HongGuo ad filtering - direct only
+# Source: https://github.com/abclq/home-dns-adblock (MIT)
+# Selected advertising domains; no remote subscriptions.
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+# Compatibility placeholder: never selected by any routing rule.
+proxies:
+- name: UNUSED-LOCAL
+  type: socks5
+  server: 127.0.0.1
+  port: 1
+proxy-groups: []
+rules:
+- DOMAIN-SUFFIX,ad.toutiao.com,REJECT
+- DOMAIN-SUFFIX,pangle.io,REJECT
+- DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+- DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+- DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+- DOMAIN-SUFFIX,ads3-normal-hl.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,ads3-normal-lf.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,ads3-normal-lq.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,ads5-normal-hl.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,ads5-normal-lf.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,ads5-normal-lq.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,p3-ad-sign.byteimg.com,REJECT
+- DOMAIN-SUFFIX,p6-ad-sign.byteimg.com,REJECT
+- DOMAIN-SUFFIX,p9-ad-sign.byteimg.com,REJECT
+- DOMAIN-SUFFIX,v11-reading-ad.qznovelvod.com,REJECT
+- DOMAIN-SUFFIX,v13-reading-ad.qznovelvod.com,REJECT
+- DOMAIN-SUFFIX,v26-reading-ad.qznovelvod.com,REJECT
+- DOMAIN-SUFFIX,v5-bd-daily-reading-ad.qznovelvod.com,REJECT
+- DOMAIN-SUFFIX,v5-reading-ad.qznovelvod.com,REJECT
+- DOMAIN-SUFFIX,v5-se-sjy-daily-reading-ad.qznovelvod.com,REJECT
+- DOMAIN-SUFFIX,v6-reading-ad.qznovelvod.com,REJECT
+- DOMAIN-SUFFIX,v9-reading-ad.qznovelvod.com,REJECT
+- DOMAIN-SUFFIX,v96-reading-ad.qznovelvod.com,REJECT
+- DOMAIN-SUFFIX,ad.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,ads.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,ads3-normal.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,ads5-normal.zijieapi.com,REJECT
+- MATCH,DIRECT
