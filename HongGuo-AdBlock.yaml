@@ -1,4 +1,4 @@
-# Android AdBlock V1.3 - HongGuo + FanQie
+# Android AdBlock V1.4 - HongGuo + FanQie
 # Mihomo sniffer enabled; existing domain rules retained.
 # Source: https://github.com/abclq/home-dns-adblock (MIT)
 # Static APK analysis identified these ad-related domains; runtime use is not fully verified.
@@ -58,4 +58,14 @@ rules:
 - DOMAIN-SUFFIX,ads.zijieapi.com,REJECT
 - DOMAIN-SUFFIX,ads3-normal.zijieapi.com,REJECT
 - DOMAIN-SUFFIX,ads5-normal.zijieapi.com,REJECT
+# Experimental mini-game filters: https://github.com/nethao/openwrt-shortdrama-adblock
+- DOMAIN-SUFFIX,dailygn.com,REJECT
+- DOMAIN-KEYWORD,mgsdk,REJECT
+- DOMAIN-SUFFIX,hbttl.cn,REJECT
+- DOMAIN-KEYWORD,down-update,REJECT
+- DOMAIN-KEYWORD,leads-fe,REJECT
+- DOMAIN-SUFFIX,ecomuser.snssdk.com,REJECT
+- DOMAIN-SUFFIX,byteurl.cn,REJECT
+- DOMAIN-REGEX,^polaris[0-9]*-.*\.(zijieapi|snssdk|fqnovel|amemv)\.com$,REJECT
+- DOMAIN-REGEX,^klink[0-9]*-.*\.(amemv|zijieapi|snssdk|fqnovel)\.com$,REJECT
 - MATCH,DIRECT
