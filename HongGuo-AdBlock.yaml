@@ -1,11 +1,22 @@
-# Android AdBlock V1.2 - HongGuo + FanQie
-# Beta domains promoted to fixed subscription after user request.
+# Android AdBlock V1.3 - HongGuo + FanQie
+# Mihomo sniffer enabled; existing domain rules retained.
 # Source: https://github.com/abclq/home-dns-adblock (MIT)
 # Static APK analysis identified these ad-related domains; runtime use is not fully verified.
 mixed-port: 7890
 allow-lan: false
 mode: rule
 log-level: info
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  override-destination: false
+  sniff:
+    HTTP:
+      ports: [80, 8080]
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443]
 dns:
   enable: true
   enhanced-mode: fake-ip
