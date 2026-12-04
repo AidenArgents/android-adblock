@@ -1,6 +1,7 @@
-# HongGuo ad filtering - direct only
+# Android AdBlock V1.2 - HongGuo + FanQie
+# Beta domains promoted to fixed subscription after user request.
 # Source: https://github.com/abclq/home-dns-adblock (MIT)
-# Selected advertising domains; no remote subscriptions.
+# Static APK analysis identified these ad-related domains; runtime use is not fully verified.
 mixed-port: 7890
 allow-lan: false
 mode: rule
@@ -42,4 +43,8 @@ rules:
 - DOMAIN-SUFFIX,v6-reading-ad.qznovelvod.com,REJECT
 - DOMAIN-SUFFIX,v9-reading-ad.qznovelvod.com,REJECT
 - DOMAIN-SUFFIX,v96-reading-ad.qznovelvod.com,REJECT
+- DOMAIN-SUFFIX,ad.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,ads.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,ads3-normal.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,ads5-normal.zijieapi.com,REJECT
 - MATCH,DIRECT
