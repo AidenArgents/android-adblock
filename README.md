@@ -18,7 +18,9 @@
 
 ## 当前版本
 
-**V1.2：红果短剧 + 番茄小说规则合并版。**
+**V1.3：红果短剧 + 番茄小说，启用 Mihomo 域名嗅探。**
+
+保留27条域名规则，启用 HTTP、TLS、QUIC 嗅探及纯 IP 嗅探，不主动覆盖原目标地址。推荐 Clash Meta for Android；旧内核可能不支持嗅探。尚未手机实测，不保证识别所有广告。
 
 在 V1.1 的23条规则基础上，新增4条从两个 APK 静态代码中发现的广告相关域名：`ad.zijieapi.com`、`ads.zijieapi.com`、`ads3-normal.zijieapi.com`、`ads5-normal.zijieapi.com`。
 
@@ -35,8 +37,9 @@ Clash for Android → Profiles → + → URL，粘贴上面的 Fastly 主地址�
 ## 版本记录
 
 - V1.1：红果短剧基础版，23条广告域名规则。
-- V1.2：当前固定订阅，红果 + 番茄小说，27条广告域名规则。
-- V1.2 Beta 测试文件保留在 `versions/HongGuo-FanQie-AdBlock-V1.2-beta.yaml` 作为历史归档；当前固定订阅已更新为 V1.2。
+- V1.3：当前固定订阅，新增域名嗅探，27条规则不变。
+- V1.2：历史版本，红果 + 番茄小说，27条广告域名规则。
+- V1.2 Beta 测试文件保留在 `versions/HongGuo-FanQie-AdBlock-V1.2-beta.yaml` 作为历史归档；当前固定订阅已更新为 V1.3。
 
 ## 来源与许可
 
