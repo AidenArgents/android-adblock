@@ -1,4 +1,4 @@
-# Android AdBlock V2.1 - layered adblock
+# Android AdBlock V2.2 - layered adblock
 # Mihomo sniffer enabled; existing domain rules retained.
 # Source: https://github.com/abclq/home-dns-adblock (MIT)
 # Static APK analysis identified these ad-related domains; runtime use is not fully verified.
@@ -46,6 +46,9 @@ rules:
 # TEMP TEST: block Douyin live/video delivery domains (may break live streams and some Douyin-hosted videos)
 - DOMAIN-SUFFIX,douyincdn.com,REJECT
 - DOMAIN-SUFFIX,douyinliving.com,REJECT
+# V2.2 targeted live-promotion test; exact hosts only
+- DOMAIN,webcast5-open-hl.douyin.com,REJECT
+- DOMAIN,p3-webcast.douyinpic.com,REJECT
 # Protected services
 - DOMAIN-SUFFIX,qznovelvod.com,DIRECT
 - DOMAIN-SUFFIX,fqnovelpic.com,DIRECT
