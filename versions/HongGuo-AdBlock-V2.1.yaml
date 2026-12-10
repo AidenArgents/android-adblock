@@ -1,0 +1,232 @@
+# Android AdBlock V2.1 - layered adblock
+# Mihomo sniffer enabled; existing domain rules retained.
+# Source: https://github.com/abclq/home-dns-adblock (MIT)
+# Static APK analysis identified these ad-related domains; runtime use is not fully verified.
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  override-destination: false
+  sniff:
+    HTTP:
+      ports: [80, 8080]
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443]
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+# Compatibility placeholder: never selected by any routing rule.
+proxies:
+- name: UNUSED-LOCAL
+  type: socks5
+  server: 127.0.0.1
+  port: 1
+proxy-groups: []
+# Community-derived rules: GPL-3.0, modified selection from TG-Twilight/AWAvenue-Ads-Rule; see licenses/AWAvenue-GPL-3.0.txt
+# Specialized source: abclq/home-dns-adblock
+rules:
+# Existing rules (explicit ad exceptions before whitelist)
+- DOMAIN-SUFFIX,v11-reading-ad.qznovelvod.com,REJECT
+- DOMAIN-SUFFIX,v13-reading-ad.qznovelvod.com,REJECT
+- DOMAIN-SUFFIX,v26-reading-ad.qznovelvod.com,REJECT
+- DOMAIN-SUFFIX,v5-bd-daily-reading-ad.qznovelvod.com,REJECT
+- DOMAIN-SUFFIX,v5-reading-ad.qznovelvod.com,REJECT
+- DOMAIN-SUFFIX,v5-se-sjy-daily-reading-ad.qznovelvod.com,REJECT
+- DOMAIN-SUFFIX,v6-reading-ad.qznovelvod.com,REJECT
+- DOMAIN-SUFFIX,v9-reading-ad.qznovelvod.com,REJECT
+- DOMAIN-SUFFIX,v96-reading-ad.qznovelvod.com,REJECT
+# TEMP TEST: block Douyin live/video delivery domains (may break live streams and some Douyin-hosted videos)
+- DOMAIN-SUFFIX,douyincdn.com,REJECT
+- DOMAIN-SUFFIX,douyinliving.com,REJECT
+# Protected services
+- DOMAIN-SUFFIX,qznovelvod.com,DIRECT
+- DOMAIN-SUFFIX,fqnovelpic.com,DIRECT
+- DOMAIN-SUFFIX,douyinpic.com,DIRECT
+- DOMAIN-SUFFIX,bytefcdn.com,DIRECT
+- DOMAIN-SUFFIX,volcgslb.com,DIRECT
+- DOMAIN-SUFFIX,bytegecko.com,DIRECT
+- DOMAIN-SUFFIX,ixigua.com,DIRECT
+- DOMAIN-SUFFIX,amemv.com,DIRECT
+- DOMAIN-SUFFIX,is.snssdk.com,DIRECT
+- DOMAIN-SUFFIX,gecko.snssdk.com,DIRECT
+- DOMAIN-SUFFIX,api3-normal-sinfonlinea.fqnovel.com,DIRECT
+- DOMAIN-SUFFIX,apple.com,DIRECT
+- DOMAIN-SUFFIX,icloud.com,DIRECT
+- DOMAIN-SUFFIX,tz.sec.xiaomi.com,DIRECT
+# Local and specialized
+- DOMAIN-SUFFIX,ad.toutiao.com,REJECT
+- DOMAIN-SUFFIX,pangle.io,REJECT
+- DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+- DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+- DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+- DOMAIN-SUFFIX,ads3-normal-hl.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,ads3-normal-lf.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,ads3-normal-lq.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,ads5-normal-hl.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,ads5-normal-lf.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,ads5-normal-lq.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,p3-ad-sign.byteimg.com,REJECT
+- DOMAIN-SUFFIX,p6-ad-sign.byteimg.com,REJECT
+- DOMAIN-SUFFIX,p9-ad-sign.byteimg.com,REJECT
+- DOMAIN-SUFFIX,ad.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,ads.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,ads3-normal.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,ads5-normal.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,dailygn.com,REJECT
+- DOMAIN-KEYWORD,mgsdk,REJECT
+- DOMAIN-SUFFIX,hbttl.cn,REJECT
+- DOMAIN-KEYWORD,down-update,REJECT
+- DOMAIN-KEYWORD,leads-fe,REJECT
+- DOMAIN-SUFFIX,ecomuser.snssdk.com,REJECT
+- DOMAIN-SUFFIX,byteurl.cn,REJECT
+- DOMAIN-REGEX,^polaris[0-9]*-.*\.(zijieapi|snssdk|fqnovel|amemv)\.com$,REJECT
+- DOMAIN-REGEX,^klink[0-9]*-.*\.(amemv|zijieapi|snssdk|fqnovel)\.com$,REJECT
+- DOMAIN-SUFFIX,activity-ag.awemeughun.com,REJECT
+- DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao.com,REJECT
+- DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao1.com,REJECT
+- DOMAIN-SUFFIX,api.iegadp.qq.com,REJECT
+- DOMAIN-SUFFIX,dig.bdurl.net,REJECT
+- DOMAIN-SUFFIX,minigame3-normal-hl.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,minigame3-normal-lf.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,minigame3-normal-lq.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,minigame5-normal-hl.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,minigame5-normal-lf.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,minigame5-normal-lq.zijieapi.com,REJECT
+- DOMAIN-SUFFIX,praisewindow.ugsdk.cn,REJECT
+- DOMAIN-SUFFIX,sf3-ttcdn-tos.pstatp.com,REJECT
+- DOMAIN-SUFFIX,wmzfylgdsz.com,REJECT
+- DOMAIN-SUFFIX,log5-applog-hl.fqnovel.com,REJECT
+- DOMAIN-SUFFIX,rtlog5-applog-hl.fqnovel.com,REJECT
+- DOMAIN-SUFFIX,rtlog3-applog-hl.fqnovel.com,REJECT
+- DOMAIN-SUFFIX,mon11-misc-hl.fqnovel.com,REJECT
+- DOMAIN-SUFFIX,lng.xiaohongshu.com,REJECT
+- DOMAIN-SUFFIX,spider-tracker.xiaohongshu.com,REJECT
+- DOMAIN-SUFFIX,apm-native.xiaohongshu.com,REJECT
+- DOMAIN-SUFFIX,ads-vp5.xhscdn.com,REJECT
+- DOMAIN-SUFFIX,ulogs.umeng.com,REJECT
+- DOMAIN-SUFFIX,cnlogs.umeng.com,REJECT
+- DOMAIN-SUFFIX,errnewlog.umeng.com,REJECT
+- DOMAIN-SUFFIX,ossnt-errlog.umeng.com,REJECT
+- DOMAIN-SUFFIX,log-api.pangolin-sdk-toutiao.com,REJECT
+- DOMAIN-SUFFIX,log5-applog-lf.fqnovel.com,REJECT
+- DOMAIN-SUFFIX,log3-applog-lf.fqnovel.com,REJECT
+- DOMAIN-SUFFIX,rtlog5-applog-lf.fqnovel.com,REJECT
+- DOMAIN-SUFFIX,rtlog3-applog-lf.fqnovel.com,REJECT
+- DOMAIN-SUFFIX,mon11-misc-lf.fqnovel.com,REJECT
+- DOMAIN-SUFFIX,mon3-misc-lf.fqnovel.com,REJECT
+- DOMAIN-SUFFIX,comfylink.com,REJECT
+- DOMAIN-SUFFIX,ndcpp.com,REJECT
+- DOMAIN-SUFFIX,ydycdn.com,REJECT
+- DOMAIN-SUFFIX,wuchuyun.com,REJECT
+- DOMAIN-SUFFIX,xinqiucc.com,REJECT
+- DOMAIN-SUFFIX,qrstuvwxyzab.com,REJECT
+- DOMAIN-SUFFIX,jomoxc.com,REJECT
+- DOMAIN-SUFFIX,tracker.xiaomixiaoai.com,REJECT
+- DOMAIN-SUFFIX,aeventlog.beacon.qq.com,REJECT
+- DOMAIN-SUFFIX,jinritemai.com,REJECT
+- DOMAIN-SUFFIX,ecombdapi.com,REJECT
+- DOMAIN-SUFFIX,ecombdimg.com,REJECT
+# Community selected ad endpoints
+- DOMAIN-SUFFIX,ad-api.4pyun.com,REJECT
+- DOMAIN-SUFFIX,ad-cdn.qingting.fm,REJECT
+- DOMAIN-SUFFIX,ad-cmp.hismarttv.com,REJECT
+- DOMAIN-SUFFIX,ad-download.hismarttv.com,REJECT
+- DOMAIN-SUFFIX,ad-files.4pyun.com,REJECT
+- DOMAIN-SUFFIX,ad-scope.com,REJECT
+- DOMAIN-SUFFIX,ad-scope.com.cn,REJECT
+- DOMAIN-SUFFIX,ad-sdk-config.youdao.com,REJECT
+- DOMAIN-SUFFIX,ad-splash-tracking.hktvmall.com,REJECT
+- DOMAIN-SUFFIX,ad-splash.hktvmall.com,REJECT
+- DOMAIN-SUFFIX,ad.12306.cn,REJECT
+- DOMAIN-SUFFIX,ad.51wnl.com,REJECT
+- DOMAIN-SUFFIX,ad.api.3g.youku.com,REJECT
+- DOMAIN-SUFFIX,ad.bn.netease.com,REJECT
+- DOMAIN-SUFFIX,ad.bwton.com,REJECT
+- DOMAIN-SUFFIX,ad.cctv.com,REJECT
+- DOMAIN-SUFFIX,ad.cyapi.cn,REJECT
+- DOMAIN-SUFFIX,ad.doubleclick.net,REJECT
+- DOMAIN-SUFFIX,ad.duoduo.link,REJECT
+- DOMAIN-SUFFIX,ad.gameley.com,REJECT
+- DOMAIN-SUFFIX,ad.hpplay.cn,REJECT
+- DOMAIN-SUFFIX,ad.iot.360.cn,REJECT
+- DOMAIN-SUFFIX,ad.jia.360.cn,REJECT
+- DOMAIN-SUFFIX,ad.life.360.cn,REJECT
+- DOMAIN-SUFFIX,ad.maoyan.com,REJECT
+- DOMAIN-SUFFIX,ad.partner.gifshow.com,REJECT
+- DOMAIN-SUFFIX,ad.player.baidu.com,REJECT
+- DOMAIN-SUFFIX,ad.qingting.fm,REJECT
+- DOMAIN-SUFFIX,ad.qq.com,REJECT
+- DOMAIN-SUFFIX,ad.richmob.cn,REJECT
+- DOMAIN-SUFFIX,ad.shenshiads.com,REJECT
+- DOMAIN-SUFFIX,ad.shunchangzhixing.com,REJECT
+- DOMAIN-SUFFIX,ad.tencentmusic.com,REJECT
+- DOMAIN-SUFFIX,ad.v3mh.com,REJECT
+- DOMAIN-SUFFIX,ad.winrar.com.cn,REJECT
+- DOMAIN-SUFFIX,ad.ximalaya.com,REJECT
+- DOMAIN-SUFFIX,ad.xunkids.com,REJECT
+- DOMAIN-SUFFIX,ad4.sina.com.cn,REJECT
+- DOMAIN-SUFFIX,adlog.vivo.com.cn,REJECT
+- DOMAIN-SUFFIX,ads-api-o.api.leiniao.com,REJECT
+- DOMAIN-SUFFIX,ads-api.twitter.com,REJECT
+- DOMAIN-SUFFIX,ads-img-al.xhscdn.com,REJECT
+- DOMAIN-SUFFIX,ads-img-bak.xhscdn.com,REJECT
+- DOMAIN-SUFFIX,ads-img-qc.xhscdn.com,REJECT
+- DOMAIN-SUFFIX,ads-marketing-vivofs.vivo.com.cn,REJECT
+- DOMAIN-SUFFIX,ads-sdk-api.ranfenghd.com,REJECT
+- DOMAIN-SUFFIX,ads-shopping.shouqianba.com,REJECT
+- DOMAIN-SUFFIX,ads-video-al.xhscdn.com,REJECT
+- DOMAIN-SUFFIX,ads-video-qc.xhscdn.com,REJECT
+- DOMAIN-SUFFIX,ads.95516.com,REJECT
+- DOMAIN-SUFFIX,ads.adfunlink.com,REJECT
+- DOMAIN-SUFFIX,ads.auctions.yahoo.com,REJECT
+- DOMAIN-SUFFIX,ads.cup.com.cn,REJECT
+- DOMAIN-SUFFIX,ads.finance.yahoo.com,REJECT
+- DOMAIN-SUFFIX,ads.google.cn,REJECT
+- DOMAIN-SUFFIX,ads.huan.tv,REJECT
+- DOMAIN-SUFFIX,ads.huantest.com,REJECT
+- DOMAIN-SUFFIX,ads.icloseli.cn,REJECT
+- DOMAIN-SUFFIX,ads.inmobi.com,REJECT
+- DOMAIN-SUFFIX,ads.ishansong.com,REJECT
+- DOMAIN-SUFFIX,ads.linkedin.com,REJECT
+- DOMAIN-SUFFIX,ads.pinterest.com,REJECT
+- DOMAIN-SUFFIX,ads.pubmatic.com,REJECT
+- DOMAIN-SUFFIX,ads.raidrive.com,REJECT
+- DOMAIN-SUFFIX,ads.servebom.com,REJECT
+- DOMAIN-SUFFIX,ads.service.kugou.com,REJECT
+- DOMAIN-SUFFIX,ads.v3mh.com,REJECT
+- DOMAIN-SUFFIX,ads.youtube.com,REJECT
+- DOMAIN-SUFFIX,ads.zhinengxiyifang.cn,REJECT
+- DOMAIN-SUFFIX,adserver.unityads.unity3d.com,REJECT
+- DOMAIN-SUFFIX,adservice.google.com,REJECT
+- DOMAIN-SUFFIX,adservice.sigmob.cn,REJECT
+- DOMAIN-SUFFIX,adserviceretry.kugou.com,REJECT
+- DOMAIN-SUFFIX,adtrack.quark.cn,REJECT
+- DOMAIN-SUFFIX,adtracker.adfunlink.com,REJECT
+- DOMAIN-SUFFIX,adtracker.medproad.com,REJECT
+- DOMAIN-SUFFIX,adx-ad.smart-tv.cn,REJECT
+- DOMAIN-SUFFIX,adx-api.jinmo.tech,REJECT
+- DOMAIN-SUFFIX,adx-bj-req.anythinktech.com,REJECT
+- DOMAIN-SUFFIX,adx-bj.anythinktech.com,REJECT
+- DOMAIN-SUFFIX,adx-cn.anythinktech.com,REJECT
+- DOMAIN-SUFFIX,adx-drcn.op.dbankcloud.cn,REJECT
+- DOMAIN-SUFFIX,adx-open-service.youku.com,REJECT
+- DOMAIN-SUFFIX,adx-os.anythinktech.com,REJECT
+- DOMAIN-SUFFIX,adx-os.bridgeoos.com,REJECT
+- DOMAIN-SUFFIX,adx-saas.advlion.com,REJECT
+- DOMAIN-SUFFIX,adx-strategy-api-cn.statisticslinks.com,REJECT
+- DOMAIN-SUFFIX,adx.ads.heytapmobi.com,REJECT
+- DOMAIN-SUFFIX,adx.ads.oppomobile.com,REJECT
+- DOMAIN-SUFFIX,adx.anythinktech.com,REJECT
+- DOMAIN-SUFFIX,adx.appsdk.com.cn,REJECT
+- DOMAIN-SUFFIX,adx.sogaha.cn,REJECT
+- DOMAIN-SUFFIX,adx.tuia.cn,REJECT
+- DOMAIN-SUFFIX,adx.adwangmai.com,REJECT
+- MATCH,DIRECT
