@@ -18,7 +18,7 @@
 
 ## 当前版本
 
-V2.0：175条拦截规则，16条白名单。保留 V1.4，新增红果番茄专项14条、补充28条、电商候选3条、秋风社区筛选94条。上游版本1.7.9-release，2026-12-02。白名单前保留明确视频广告例外。尚未手机实测；可能影响电商、游戏及统计功能。上游规则为 GPL-3.0，修改筛选版见 licenses/AWAvenue-GPL-3.0.txt；来源 https://github.com/TG-Twilight/AWAvenue-Ads-Rule 和 https://github.com/abclq/home-dns-adblock 。目前手动快照，自动同步尚未部署。
+V2.1：177条拦截规则，14条白名单。临时测试封锁 douyincdn.com 与 douyinliving.com，可能导致直播流及部分抖音视频无法播放。保留 V1.4，新增红果番茄专项14条、补充28条、电商候选3条、秋风社区筛选94条。上游版本1.7.9-release，2026-12-02。白名单前保留明确视频广告例外。尚未手机实测；可能影响电商、游戏及统计功能。上游规则为 GPL-3.0，修改筛选版见 licenses/AWAvenue-GPL-3.0.txt；来源 https://github.com/TG-Twilight/AWAvenue-Ads-Rule 和 https://github.com/abclq/home-dns-adblock 。目前手动快照，自动同步尚未部署。
 
 ## 使用方法
 
