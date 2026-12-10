@@ -18,7 +18,7 @@
 
 ## 当前版本
 
-V2.1：177条拦截规则，14条白名单。临时测试封锁 douyincdn.com 与 douyinliving.com，可能导致直播流及部分抖音视频无法播放。保留 V1.4，新增红果番茄专项14条、补充28条、电商候选3条、秋风社区筛选94条。上游版本1.7.9-release，2026-12-02。白名单前保留明确视频广告例外。尚未手机实测；可能影响电商、游戏及统计功能。上游规则为 GPL-3.0，修改筛选版见 licenses/AWAvenue-GPL-3.0.txt；来源 https://github.com/TG-Twilight/AWAvenue-Ads-Rule 和 https://github.com/abclq/home-dns-adblock 。目前手动快照，自动同步尚未部署。
+**V2.2：直播推广精确域名测试版。** 在 V2.1 基础上新增两条精确拦截规则：`webcast5-open-hl.douyin.com`、`p3-webcast.douyinpic.com`。保留 `douyincdn.com` 与 `douyinliving.com` 两条 V2.1 测试规则。两条新增域名来自用户提供的日志时间关联分析，尚不能证明是广告专用域名；可能影响直播接口或直播图片。测试时请同时检查短剧播放、封面和图片加载。V2.1 已归档至 `versions/HongGuo-AdBlock-V2.1.yaml`。
 
 ## 使用方法
 
@@ -31,11 +31,12 @@ Clash for Android → Profiles → + → URL，粘贴上面的 Fastly 主地址�
 ## 版本记录
 
 - V1.1：红果短剧基础版，23条广告域名规则。
-- V2.0：当前固定订阅，175条规则。
+- V2.2：当前固定订阅，增加两条精确直播候选域名规则。
+- V2.1：历史版本，测试封锁 `douyincdn.com` 与 `douyinliving.com`。
 - V1.4：历史版本，36条规则，待实测。
 - V1.3：历史版本，新增域名嗅探，27条规则不变。
 - V1.2：历史版本，红果 + 番茄小说，27条广告域名规则。
-- V1.2 Beta 测试文件保留在 `versions/HongGuo-FanQie-AdBlock-V1.2-beta.yaml` 作为历史归档；当前固定订阅已更新为 V2.0。
+- V1.2 Beta 测试文件保留在 `versions/HongGuo-FanQie-AdBlock-V1.2-beta.yaml` 作为历史归档；当前固定订阅已更新为 V2.2。
 
 ## 来源与许可
 
