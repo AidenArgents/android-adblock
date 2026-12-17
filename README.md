@@ -1,3 +1,7 @@
+## 最新版本 V2.5
+
+拼多多全域名及穿山甲广告域名专项拦截；新增后缀：pinduoduo.com、yangkeduo.com、pddpic.com、pangolin-sdk-toutiao2.com、pangolin-sdk-toutiao-b.com。保留 V2.4 规则，备份 `versions/HongGuo-AdBlock-V2.4.yaml`。固定订阅不变。仅用于红果和番茄视频观看，可能影响购物及其他功能。
+
 ## 最新版本 V2.4
 
 新增 `douyinpic.com` 整体拦截，以及 `px.ucweb.com`、`h-adashx.ut.ele.me`、`app-monitor.ele.me` 精确拦截。保留 V2.3 所有拦截规则；`imapi-oth.zijieapi.com` 暂不拦截。图片 CDN 可能误伤正常图片。V2.3 备份见 `versions/HongGuo-AdBlock-V2.3.yaml`。固定订阅地址不变。
