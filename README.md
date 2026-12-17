@@ -18,7 +18,7 @@
 
 ## 当前版本
 
-**V2.2：直播推广精确域名测试版。** 在 V2.1 基础上新增两条精确拦截规则：`webcast5-open-hl.douyin.com`、`p3-webcast.douyinpic.com`。保留 `douyincdn.com` 与 `douyinliving.com` 两条 V2.1 测试规则。两条新增域名来自用户提供的日志时间关联分析，尚不能证明是广告专用域名；可能影响直播接口或直播图片。测试时请同时检查短剧播放、封面和图片加载。V2.1 已归档至 `versions/HongGuo-AdBlock-V2.1.yaml`。
+**V2.3：激进拦截测试版。** 在 V2.2 基础上新增拦截：`adim.pinduoduo.com`、`o2oad.elemecdn.com`、`g.cn.miaozhen.com`、`mon3-misc-hl.fqnovel.com`，并将 `bytegecko.com` 整个域名后缀从 DIRECT 改为 REJECT。此举可能影响字节动态资源、图片或页面组件；如出现异常可回退 V2.2。V2.2 已归档至 `versions/HongGuo-AdBlock-V2.2.yaml`。其余 `douyinpic.com`、`amemv.com`、`snssdk.com`、`zijieapi.com`、`byteimg.com` 未整体封锁，避免大范围误伤。
 
 ## 使用方法
 
