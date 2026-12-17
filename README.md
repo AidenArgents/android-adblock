@@ -1,3 +1,7 @@
+## 最新版本 V2.4
+
+新增 `douyinpic.com` 整体拦截，以及 `px.ucweb.com`、`h-adashx.ut.ele.me`、`app-monitor.ele.me` 精确拦截。保留 V2.3 所有拦截规则；`imapi-oth.zijieapi.com` 暂不拦截。图片 CDN 可能误伤正常图片。V2.3 备份见 `versions/HongGuo-AdBlock-V2.3.yaml`。固定订阅地址不变。
+
 # Android AdBlock
 
 ## 固定订阅（长期不变）
