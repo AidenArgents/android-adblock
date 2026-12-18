@@ -1,4 +1,4 @@
-# Android AdBlock V2.8 - retry optimization test adblock
+# Android AdBlock V2.9 - retry optimization
 # Mihomo sniffer enabled; existing domain rules retained.
 # Source: https://github.com/abclq/home-dns-adblock (MIT)
 # Static APK analysis identified these ad-related domains; runtime use is not fully verified.
@@ -53,7 +53,7 @@ rules:
 - DOMAIN,adim.pinduoduo.com,REJECT
 - DOMAIN,o2oad.elemecdn.com,REJECT
 - DOMAIN,g.cn.miaozhen.com,REJECT
-- DOMAIN,mon3-misc-hl.fqnovel.com,REJECT
+- DOMAIN,mon3-misc-hl.fqnovel.com,REJECT-DROP
 - DOMAIN-SUFFIX,bytegecko.com,REJECT-DROP
 # V2.4 aggressive image CDN and tracking test
 - DOMAIN-SUFFIX,douyinpic.com,REJECT-DROP
@@ -76,7 +76,7 @@ rules:
 - DOMAIN,gecko5-hl.zijieapi.com,REJECT-DROP
 - DOMAIN,eap.alipay.com,REJECT
 - DOMAIN,msg-ime.xfinfr.com,REJECT
-- DOMAIN,pitaya.bytedance.com,REJECT
+- DOMAIN,pitaya.bytedance.com,REJECT-DROP
 # Protected services
 - DOMAIN-SUFFIX,qznovelvod.com,DIRECT
 - DOMAIN-SUFFIX,fqnovelpic.com,DIRECT
@@ -102,7 +102,7 @@ rules:
 - DOMAIN-SUFFIX,ads5-normal-hl.zijieapi.com,REJECT-DROP
 - DOMAIN-SUFFIX,ads5-normal-lf.zijieapi.com,REJECT-DROP
 - DOMAIN-SUFFIX,ads5-normal-lq.zijieapi.com,REJECT-DROP
-- DOMAIN-SUFFIX,p3-ad-sign.byteimg.com,REJECT
+- DOMAIN-SUFFIX,p3-ad-sign.byteimg.com,REJECT-DROP
 - DOMAIN-SUFFIX,p6-ad-sign.byteimg.com,REJECT
 - DOMAIN-SUFFIX,p9-ad-sign.byteimg.com,REJECT
 - DOMAIN-SUFFIX,ad.zijieapi.com,REJECT
@@ -134,7 +134,7 @@ rules:
 - DOMAIN-SUFFIX,wmzfylgdsz.com,REJECT
 - DOMAIN-SUFFIX,log5-applog-hl.fqnovel.com,REJECT-DROP
 - DOMAIN-SUFFIX,rtlog5-applog-hl.fqnovel.com,REJECT-DROP
-- DOMAIN-SUFFIX,rtlog3-applog-hl.fqnovel.com,REJECT
+- DOMAIN-SUFFIX,rtlog3-applog-hl.fqnovel.com,REJECT-DROP
 - DOMAIN-SUFFIX,mon11-misc-hl.fqnovel.com,REJECT-DROP
 - DOMAIN-SUFFIX,lng.xiaohongshu.com,REJECT
 - DOMAIN-SUFFIX,spider-tracker.xiaohongshu.com,REJECT
@@ -148,10 +148,10 @@ rules:
 - DOMAIN-SUFFIX,log5-applog-lf.fqnovel.com,REJECT-DROP
 - DOMAIN-SUFFIX,log3-applog-lf.fqnovel.com,REJECT
 - DOMAIN-SUFFIX,rtlog5-applog-lf.fqnovel.com,REJECT-DROP
-- DOMAIN-SUFFIX,rtlog3-applog-lf.fqnovel.com,REJECT
+- DOMAIN-SUFFIX,rtlog3-applog-lf.fqnovel.com,REJECT-DROP
 - DOMAIN-SUFFIX,mon11-misc-lf.fqnovel.com,REJECT
-- DOMAIN-SUFFIX,mon3-misc-lf.fqnovel.com,REJECT
-- DOMAIN-SUFFIX,comfylink.com,REJECT
+- DOMAIN-SUFFIX,mon3-misc-lf.fqnovel.com,REJECT-DROP
+- DOMAIN-SUFFIX,comfylink.com,REJECT-DROP
 - DOMAIN-SUFFIX,ndcpp.com,REJECT
 - DOMAIN-SUFFIX,ydycdn.com,REJECT
 - DOMAIN-SUFFIX,wuchuyun.com,REJECT
