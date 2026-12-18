@@ -1,3 +1,7 @@
+## 最新版本 V2.6
+
+新增广告下发接口关键词、reading-ad 备用视频 CDN 及落地页拦截，置于 DIRECT 白名单之前；新增四个精确域名测试。保留 V2.5 规则及固定订阅地址，备份 `versions/HongGuo-AdBlock-V2.5.yaml`。实际效果待验证，可能影响其他功能。
+
 ## 最新版本 V2.5
 
 拼多多全域名及穿山甲广告域名专项拦截；新增后缀：pinduoduo.com、yangkeduo.com、pddpic.com、pangolin-sdk-toutiao2.com、pangolin-sdk-toutiao-b.com。保留 V2.4 规则，备份 `versions/HongGuo-AdBlock-V2.4.yaml`。固定订阅不变。仅用于红果和番茄视频观看，可能影响购物及其他功能。
