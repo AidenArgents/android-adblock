@@ -1,11 +1,11 @@
-# Android AdBlock V2.6 - layered adblock
+# Android AdBlock V2.7 - thermal optimization test adblock
 # Mihomo sniffer enabled; existing domain rules retained.
 # Source: https://github.com/abclq/home-dns-adblock (MIT)
 # Static APK analysis identified these ad-related domains; runtime use is not fully verified.
 mixed-port: 7890
 allow-lan: false
 mode: rule
-log-level: info
+log-level: silent
 sniffer:
   enable: true
   parse-pure-ip: true
@@ -54,7 +54,7 @@ rules:
 - DOMAIN,o2oad.elemecdn.com,REJECT
 - DOMAIN,g.cn.miaozhen.com,REJECT
 - DOMAIN,mon3-misc-hl.fqnovel.com,REJECT
-- DOMAIN-SUFFIX,bytegecko.com,REJECT
+- DOMAIN-SUFFIX,bytegecko.com,REJECT-DROP
 # V2.4 aggressive image CDN and tracking test
 - DOMAIN-SUFFIX,douyinpic.com,REJECT
 - DOMAIN,px.ucweb.com,REJECT
@@ -67,7 +67,7 @@ rules:
 - DOMAIN-SUFFIX,pangolin-sdk-toutiao2.com,REJECT
 - DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
 # V2.6 ad delivery and fallback CDN test
-- DOMAIN-KEYWORD,reading-ad,REJECT
+- DOMAIN-KEYWORD,reading-ad,REJECT-DROP
 - DOMAIN-KEYWORD,ads3-normal,REJECT
 - DOMAIN-KEYWORD,ads1-normal,REJECT
 - DOMAIN-KEYWORD,ads2-normal,REJECT
@@ -122,7 +122,7 @@ rules:
 - DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao.com,REJECT
 - DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao1.com,REJECT
 - DOMAIN-SUFFIX,api.iegadp.qq.com,REJECT
-- DOMAIN-SUFFIX,dig.bdurl.net,REJECT
+- DOMAIN-SUFFIX,dig.bdurl.net,REJECT-DROP
 - DOMAIN-SUFFIX,minigame3-normal-hl.zijieapi.com,REJECT
 - DOMAIN-SUFFIX,minigame3-normal-lf.zijieapi.com,REJECT
 - DOMAIN-SUFFIX,minigame3-normal-lq.zijieapi.com,REJECT
@@ -135,7 +135,7 @@ rules:
 - DOMAIN-SUFFIX,log5-applog-hl.fqnovel.com,REJECT
 - DOMAIN-SUFFIX,rtlog5-applog-hl.fqnovel.com,REJECT
 - DOMAIN-SUFFIX,rtlog3-applog-hl.fqnovel.com,REJECT
-- DOMAIN-SUFFIX,mon11-misc-hl.fqnovel.com,REJECT
+- DOMAIN-SUFFIX,mon11-misc-hl.fqnovel.com,REJECT-DROP
 - DOMAIN-SUFFIX,lng.xiaohongshu.com,REJECT
 - DOMAIN-SUFFIX,spider-tracker.xiaohongshu.com,REJECT
 - DOMAIN-SUFFIX,apm-native.xiaohongshu.com,REJECT
