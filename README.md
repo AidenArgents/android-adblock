@@ -1,6 +1,6 @@
 ## 最新版本 V2.7
 
-发热优化测试：日志改为 silent，高频重试域名 reading-ad、bytegecko.com、dig.bdurl.net、mon11-misc-hl.fqnovel.com 改为 REJECT-DROP。保留全部拦截范围、嗅探和视频白名单。需内核支持 REJECT-DROP，实际发热及播放效果待验证。V2.6 备份见 `versions/HongGuo-AdBlock-V2.6.yaml`，固定订阅不变。
+发热优化测试：保留 INFO 日志以统计请求频率，高频重试域名 reading-ad、bytegecko.com、dig.bdurl.net、mon11-misc-hl.fqnovel.com 改为 REJECT-DROP。保留全部拦截范围、嗅探和视频白名单。需内核支持 REJECT-DROP，实际发热及播放效果待验证。V2.6 备份见 `versions/HongGuo-AdBlock-V2.6.yaml`，固定订阅不变。
 
 ## 最新版本 V2.6
 
