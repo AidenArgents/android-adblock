@@ -1,4 +1,4 @@
-# Android AdBlock V2.5 - layered adblock
+# Android AdBlock V2.6 - layered adblock
 # Mihomo sniffer enabled; existing domain rules retained.
 # Source: https://github.com/abclq/home-dns-adblock (MIT)
 # Static APK analysis identified these ad-related domains; runtime use is not fully verified.
@@ -66,6 +66,17 @@ rules:
 - DOMAIN-SUFFIX,pddpic.com,REJECT
 - DOMAIN-SUFFIX,pangolin-sdk-toutiao2.com,REJECT
 - DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+# V2.6 ad delivery and fallback CDN test
+- DOMAIN-KEYWORD,reading-ad,REJECT
+- DOMAIN-KEYWORD,ads3-normal,REJECT
+- DOMAIN-KEYWORD,ads1-normal,REJECT
+- DOMAIN-KEYWORD,ads2-normal,REJECT
+- DOMAIN-KEYWORD,ads5-normal,REJECT
+- DOMAIN-SUFFIX,chengzijianzhan.com,REJECT
+- DOMAIN,gecko5-hl.zijieapi.com,REJECT
+- DOMAIN,eap.alipay.com,REJECT
+- DOMAIN,msg-ime.xfinfr.com,REJECT
+- DOMAIN,pitaya.bytedance.com,REJECT
 # Protected services
 - DOMAIN-SUFFIX,qznovelvod.com,DIRECT
 - DOMAIN-SUFFIX,fqnovelpic.com,DIRECT
