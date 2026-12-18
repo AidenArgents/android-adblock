@@ -34,15 +34,15 @@ proxy-groups: []
 # Specialized source: abclq/home-dns-adblock
 rules:
 # Existing rules (explicit ad exceptions before whitelist)
-- DOMAIN-SUFFIX,v11-reading-ad.qznovelvod.com,REJECT
-- DOMAIN-SUFFIX,v13-reading-ad.qznovelvod.com,REJECT
-- DOMAIN-SUFFIX,v26-reading-ad.qznovelvod.com,REJECT
-- DOMAIN-SUFFIX,v5-bd-daily-reading-ad.qznovelvod.com,REJECT
-- DOMAIN-SUFFIX,v5-reading-ad.qznovelvod.com,REJECT
-- DOMAIN-SUFFIX,v5-se-sjy-daily-reading-ad.qznovelvod.com,REJECT
-- DOMAIN-SUFFIX,v6-reading-ad.qznovelvod.com,REJECT
-- DOMAIN-SUFFIX,v9-reading-ad.qznovelvod.com,REJECT
-- DOMAIN-SUFFIX,v96-reading-ad.qznovelvod.com,REJECT
+- DOMAIN-SUFFIX,v11-reading-ad.qznovelvod.com,REJECT-DROP
+- DOMAIN-SUFFIX,v13-reading-ad.qznovelvod.com,REJECT-DROP
+- DOMAIN-SUFFIX,v26-reading-ad.qznovelvod.com,REJECT-DROP
+- DOMAIN-SUFFIX,v5-bd-daily-reading-ad.qznovelvod.com,REJECT-DROP
+- DOMAIN-SUFFIX,v5-reading-ad.qznovelvod.com,REJECT-DROP
+- DOMAIN-SUFFIX,v5-se-sjy-daily-reading-ad.qznovelvod.com,REJECT-DROP
+- DOMAIN-SUFFIX,v6-reading-ad.qznovelvod.com,REJECT-DROP
+- DOMAIN-SUFFIX,v9-reading-ad.qznovelvod.com,REJECT-DROP
+- DOMAIN-SUFFIX,v96-reading-ad.qznovelvod.com,REJECT-DROP
 # TEMP TEST: block Douyin live/video delivery domains (may break live streams and some Douyin-hosted videos)
 - DOMAIN-SUFFIX,douyincdn.com,REJECT
 - DOMAIN-SUFFIX,douyinliving.com,REJECT
