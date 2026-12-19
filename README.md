@@ -73,3 +73,6 @@ Clash for Android → Profiles → + → URL，粘贴上面的 Fastly 主地址�
 ## 来源与许可
 
 基础规则来源：https://github.com/abclq/home-dns-adblock 。请遵守原项目许可及署名要求。
+
+
+DNS Test B correction: its exact-host DNS policy and fake-ip-filter now target `ads3-normal-lq.zijieapi.com`, matching the host actually observed in the user's logs. The previous `ads3-normal-hl` target was a mismatch. This remains an experimental test; NXDOMAIN effectiveness must be verified on-device.
