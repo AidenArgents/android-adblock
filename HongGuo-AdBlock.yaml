@@ -1,4 +1,4 @@
-# Android AdBlock V3.1 - DNS negative-answer suppression for repeatedly requested blocked ad endpoints
+# Android AdBlock V3.0 - unified DROP
 # Mihomo sniffer enabled; existing domain rules retained.
 # Source: https://github.com/abclq/home-dns-adblock (MIT)
 # Static APK analysis identified these ad-related domains; runtime use is not fully verified.
@@ -6,8 +6,6 @@ mixed-port: 7890
 allow-lan: false
 mode: rule
 log-level: info
-# Keep INFO connection logs visible. DNS policy returns NXDOMAIN for high-frequency blocked ad endpoints,
-# allowing the resolver/app cache to avoid repeated TCP connection attempts where supported.
 sniffer:
   enable: true
   parse-pure-ip: true
@@ -25,12 +23,6 @@ dns:
   nameserver:
   - 223.5.5.5
   - 119.29.29.29
-  nameserver-policy:
-    'polaris5-normal-lq.zijieapi.com': 'rcode://name_error'
-    'ads3-normal-lq.zijieapi.com': 'rcode://name_error'
-    'dig.bdurl.net': 'rcode://name_error'
-    'p3-ad-sign.byteimg.com': 'rcode://name_error'
-    'pitaya.bytedance.com': 'rcode://name_error'
 # Compatibility placeholder: never selected by any routing rule.
 proxies:
 - name: UNUSED-LOCAL
