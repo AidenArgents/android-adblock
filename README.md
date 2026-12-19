@@ -1,3 +1,7 @@
+## V3.0
+
+Converted 163 existing REJECT rules to REJECT-DROP without changing match scope or order. Production INFO unchanged. DNS-Test-A.yaml uses DEBUG; DNS-Test-B.yaml adds exact-host fake-ip exclusions and rcode://name_error policy for polaris5-normal-lq.zijieapi.com and ads3-normal-hl.zijieapi.com. Experimental client compatibility and efficacy unverified. Compare 10-minute active viewing sessions, DNS and connection retries separately. Production DNS unchanged.
+
 ## V2.9
 
 仅将 7 条已有高频拦截规则改为 REJECT-DROP，保持原匹配范围、视频白名单和 INFO 日志。观看与挂机时段分别统计；警告日志单独统计。实际效果待测试。
