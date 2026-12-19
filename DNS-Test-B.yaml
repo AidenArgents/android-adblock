@@ -1,3 +1,6 @@
+# EXPERIMENTAL / NOT RECOMMENDED: DNS Test B
+# DNS A/B logs did not establish NXDOMAIN hits; app-originated domain connections continued to be rejected by rules.
+# Use production HongGuo-AdBlock.yaml instead.
 # Android AdBlock V3.0 DNS Test B - DNS refusal
 # Mihomo sniffer enabled; existing domain rules retained.
 # Source: https://github.com/abclq/home-dns-adblock (MIT)
@@ -104,7 +107,6 @@ rules:
 - DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT-DROP
 - DOMAIN-SUFFIX,ads3-normal-lq.zijieapi.com,REJECT-DROP
 - DOMAIN-SUFFIX,ads3-normal-lf.zijieapi.com,REJECT-DROP
-- DOMAIN-SUFFIX,ads3-normal-lq.zijieapi.com,REJECT-DROP
 - DOMAIN-SUFFIX,ads5-normal-hl.zijieapi.com,REJECT-DROP
 - DOMAIN-SUFFIX,ads5-normal-lf.zijieapi.com,REJECT-DROP
 - DOMAIN-SUFFIX,ads5-normal-lq.zijieapi.com,REJECT-DROP
