@@ -2,11 +2,9 @@
 
 The production rules for the observed `polaris*` and `ads3-normal-*` ad endpoints already use `REJECT-DROP`. This changes how each matched connection is handled; it does **not** control the app's retry schedule. If the app continues submitting the same hostname every 30–65 seconds, Clash cannot safely stop that app-level timer with another REJECT/DROP rule. Do not add broader DNS overrides solely to reduce connection-log counts.
 
-DNS-Test-B was inconclusive: the supplied logs showed continued domain-based TCP connections and no explicit NXDOMAIN evidence. It is marked experimental/not recommended. Keep using the production `HongGuo-AdBlock.yaml` (INFO logging). Further optimization should focus on identifying whether retries are app-level, DNS-level, or connection-level from timestamped records; avoid changing DNS, sniffing, or normal-service routing without evidence.
 
 ## V3.0
 
-Converted 163 existing REJECT rules to REJECT-DROP without changing match scope or order. Production INFO unchanged. DNS-Test-A.yaml uses DEBUG; DNS-Test-B.yaml adds exact-host fake-ip exclusions and rcode://name_error policy for polaris5-normal-lq.zijieapi.com and ads3-normal-hl.zijieapi.com. Experimental client compatibility and efficacy unverified. Compare 10-minute active viewing sessions, DNS and connection retries separately. Production DNS unchanged.
 
 ## V2.9
 
