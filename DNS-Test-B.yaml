@@ -22,10 +22,10 @@ dns:
   enhanced-mode: fake-ip
   fake-ip-filter:
   - 'polaris5-normal-lq.zijieapi.com'
-  - 'ads3-normal-hl.zijieapi.com'
+  - 'ads3-normal-lq.zijieapi.com'
   nameserver-policy:
     'polaris5-normal-lq.zijieapi.com': rcode://name_error
-    'ads3-normal-hl.zijieapi.com': rcode://name_error
+    'ads3-normal-lq.zijieapi.com': rcode://name_error
   nameserver:
   - 223.5.5.5
   - 119.29.29.29
@@ -102,7 +102,7 @@ rules:
 - DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT-DROP
 - DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT-DROP
 - DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT-DROP
-- DOMAIN-SUFFIX,ads3-normal-hl.zijieapi.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads3-normal-lq.zijieapi.com,REJECT-DROP
 - DOMAIN-SUFFIX,ads3-normal-lf.zijieapi.com,REJECT-DROP
 - DOMAIN-SUFFIX,ads3-normal-lq.zijieapi.com,REJECT-DROP
 - DOMAIN-SUFFIX,ads5-normal-hl.zijieapi.com,REJECT-DROP
