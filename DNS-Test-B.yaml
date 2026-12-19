@@ -1,0 +1,267 @@
+# Android AdBlock V3.0 DNS Test B - DNS refusal
+# Mihomo sniffer enabled; existing domain rules retained.
+# Source: https://github.com/abclq/home-dns-adblock (MIT)
+# Static APK analysis identified these ad-related domains; runtime use is not fully verified.
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: debug
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  override-destination: false
+  sniff:
+    HTTP:
+      ports: [80, 8080]
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443]
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-filter:
+  - 'polaris5-normal-lq.zijieapi.com'
+  - 'ads3-normal-hl.zijieapi.com'
+  nameserver-policy:
+    'polaris5-normal-lq.zijieapi.com': rcode://name_error
+    'ads3-normal-hl.zijieapi.com': rcode://name_error
+  nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+# Compatibility placeholder: never selected by any routing rule.
+proxies:
+- name: UNUSED-LOCAL
+  type: socks5
+  server: 127.0.0.1
+  port: 1
+proxy-groups: []
+# Community-derived rules: GPL-3.0, modified selection from TG-Twilight/AWAvenue-Ads-Rule; see licenses/AWAvenue-GPL-3.0.txt
+# Specialized source: abclq/home-dns-adblock
+rules:
+# Existing rules (explicit ad exceptions before whitelist)
+- DOMAIN-SUFFIX,v11-reading-ad.qznovelvod.com,REJECT-DROP
+- DOMAIN-SUFFIX,v13-reading-ad.qznovelvod.com,REJECT-DROP
+- DOMAIN-SUFFIX,v26-reading-ad.qznovelvod.com,REJECT-DROP
+- DOMAIN-SUFFIX,v5-bd-daily-reading-ad.qznovelvod.com,REJECT-DROP
+- DOMAIN-SUFFIX,v5-reading-ad.qznovelvod.com,REJECT-DROP
+- DOMAIN-SUFFIX,v5-se-sjy-daily-reading-ad.qznovelvod.com,REJECT-DROP
+- DOMAIN-SUFFIX,v6-reading-ad.qznovelvod.com,REJECT-DROP
+- DOMAIN-SUFFIX,v9-reading-ad.qznovelvod.com,REJECT-DROP
+- DOMAIN-SUFFIX,v96-reading-ad.qznovelvod.com,REJECT-DROP
+# TEMP TEST: block Douyin live/video delivery domains (may break live streams and some Douyin-hosted videos)
+- DOMAIN-SUFFIX,douyincdn.com,REJECT-DROP
+- DOMAIN-SUFFIX,douyinliving.com,REJECT-DROP
+# V2.2 targeted live-promotion test; exact hosts only
+- DOMAIN,webcast5-open-hl.douyin.com,REJECT-DROP
+- DOMAIN,p3-webcast.douyinpic.com,REJECT-DROP
+# V2.3 aggressive test: newly observed commerce, ad-measurement and ByteGecko delivery hosts
+- DOMAIN,adim.pinduoduo.com,REJECT-DROP
+- DOMAIN,o2oad.elemecdn.com,REJECT-DROP
+- DOMAIN,g.cn.miaozhen.com,REJECT-DROP
+- DOMAIN,mon3-misc-hl.fqnovel.com,REJECT-DROP
+- DOMAIN-SUFFIX,bytegecko.com,REJECT-DROP
+# V2.4 aggressive image CDN and tracking test
+- DOMAIN-SUFFIX,douyinpic.com,REJECT-DROP
+- DOMAIN,px.ucweb.com,REJECT-DROP
+- DOMAIN,h-adashx.ut.ele.me,REJECT-DROP
+- DOMAIN,app-monitor.ele.me,REJECT-DROP
+# V2.5 Pinduoduo and ad SDK full suffix block
+- DOMAIN-SUFFIX,pinduoduo.com,REJECT-DROP
+- DOMAIN-SUFFIX,yangkeduo.com,REJECT-DROP
+- DOMAIN-SUFFIX,pddpic.com,REJECT-DROP
+- DOMAIN-SUFFIX,pangolin-sdk-toutiao2.com,REJECT-DROP
+- DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT-DROP
+# V2.6 ad delivery and fallback CDN test
+- DOMAIN-KEYWORD,reading-ad,REJECT-DROP
+- DOMAIN-KEYWORD,ads3-normal,REJECT-DROP
+- DOMAIN-KEYWORD,ads1-normal,REJECT-DROP
+- DOMAIN-KEYWORD,ads2-normal,REJECT-DROP
+- DOMAIN-KEYWORD,ads5-normal,REJECT-DROP
+- DOMAIN-SUFFIX,chengzijianzhan.com,REJECT-DROP
+- DOMAIN,gecko5-hl.zijieapi.com,REJECT-DROP
+- DOMAIN,eap.alipay.com,REJECT-DROP
+- DOMAIN,msg-ime.xfinfr.com,REJECT-DROP
+- DOMAIN,pitaya.bytedance.com,REJECT-DROP
+# Protected services
+- DOMAIN-SUFFIX,qznovelvod.com,DIRECT
+- DOMAIN-SUFFIX,fqnovelpic.com,DIRECT
+- DOMAIN-SUFFIX,bytefcdn.com,DIRECT
+- DOMAIN-SUFFIX,volcgslb.com,DIRECT
+- DOMAIN-SUFFIX,ixigua.com,DIRECT
+- DOMAIN-SUFFIX,amemv.com,DIRECT
+- DOMAIN-SUFFIX,is.snssdk.com,DIRECT
+- DOMAIN-SUFFIX,gecko.snssdk.com,DIRECT
+- DOMAIN-SUFFIX,api3-normal-sinfonlinea.fqnovel.com,DIRECT
+- DOMAIN-SUFFIX,apple.com,DIRECT
+- DOMAIN-SUFFIX,icloud.com,DIRECT
+- DOMAIN-SUFFIX,tz.sec.xiaomi.com,DIRECT
+# Local and specialized
+- DOMAIN-SUFFIX,ad.toutiao.com,REJECT-DROP
+- DOMAIN-SUFFIX,pangle.io,REJECT-DROP
+- DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT-DROP
+- DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT-DROP
+- DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads3-normal-hl.zijieapi.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads3-normal-lf.zijieapi.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads3-normal-lq.zijieapi.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads5-normal-hl.zijieapi.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads5-normal-lf.zijieapi.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads5-normal-lq.zijieapi.com,REJECT-DROP
+- DOMAIN-SUFFIX,p3-ad-sign.byteimg.com,REJECT-DROP
+- DOMAIN-SUFFIX,p6-ad-sign.byteimg.com,REJECT-DROP
+- DOMAIN-SUFFIX,p9-ad-sign.byteimg.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad.zijieapi.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads.zijieapi.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads3-normal.zijieapi.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads5-normal.zijieapi.com,REJECT-DROP
+- DOMAIN-SUFFIX,dailygn.com,REJECT-DROP
+- DOMAIN-KEYWORD,mgsdk,REJECT-DROP
+- DOMAIN-SUFFIX,hbttl.cn,REJECT-DROP
+- DOMAIN-KEYWORD,down-update,REJECT-DROP
+- DOMAIN-KEYWORD,leads-fe,REJECT-DROP
+- DOMAIN-SUFFIX,ecomuser.snssdk.com,REJECT-DROP
+- DOMAIN-SUFFIX,byteurl.cn,REJECT-DROP
+- DOMAIN-REGEX,^polaris[0-9]*-.*\.(zijieapi|snssdk|fqnovel|amemv)\.com$,REJECT-DROP
+- DOMAIN-REGEX,^klink[0-9]*-.*\.(amemv|zijieapi|snssdk|fqnovel)\.com$,REJECT-DROP
+- DOMAIN-SUFFIX,activity-ag.awemeughun.com,REJECT-DROP
+- DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao.com,REJECT-DROP
+- DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao1.com,REJECT-DROP
+- DOMAIN-SUFFIX,api.iegadp.qq.com,REJECT-DROP
+- DOMAIN-SUFFIX,dig.bdurl.net,REJECT-DROP
+- DOMAIN-SUFFIX,minigame3-normal-hl.zijieapi.com,REJECT-DROP
+- DOMAIN-SUFFIX,minigame3-normal-lf.zijieapi.com,REJECT-DROP
+- DOMAIN-SUFFIX,minigame3-normal-lq.zijieapi.com,REJECT-DROP
+- DOMAIN-SUFFIX,minigame5-normal-hl.zijieapi.com,REJECT-DROP
+- DOMAIN-SUFFIX,minigame5-normal-lf.zijieapi.com,REJECT-DROP
+- DOMAIN-SUFFIX,minigame5-normal-lq.zijieapi.com,REJECT-DROP
+- DOMAIN-SUFFIX,praisewindow.ugsdk.cn,REJECT-DROP
+- DOMAIN-SUFFIX,sf3-ttcdn-tos.pstatp.com,REJECT-DROP
+- DOMAIN-SUFFIX,wmzfylgdsz.com,REJECT-DROP
+- DOMAIN-SUFFIX,log5-applog-hl.fqnovel.com,REJECT-DROP
+- DOMAIN-SUFFIX,rtlog5-applog-hl.fqnovel.com,REJECT-DROP
+- DOMAIN-SUFFIX,rtlog3-applog-hl.fqnovel.com,REJECT-DROP
+- DOMAIN-SUFFIX,mon11-misc-hl.fqnovel.com,REJECT-DROP
+- DOMAIN-SUFFIX,lng.xiaohongshu.com,REJECT-DROP
+- DOMAIN-SUFFIX,spider-tracker.xiaohongshu.com,REJECT-DROP
+- DOMAIN-SUFFIX,apm-native.xiaohongshu.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads-vp5.xhscdn.com,REJECT-DROP
+- DOMAIN-SUFFIX,ulogs.umeng.com,REJECT-DROP
+- DOMAIN-SUFFIX,cnlogs.umeng.com,REJECT-DROP
+- DOMAIN-SUFFIX,errnewlog.umeng.com,REJECT-DROP
+- DOMAIN-SUFFIX,ossnt-errlog.umeng.com,REJECT-DROP
+- DOMAIN-SUFFIX,log-api.pangolin-sdk-toutiao.com,REJECT-DROP
+- DOMAIN-SUFFIX,log5-applog-lf.fqnovel.com,REJECT-DROP
+- DOMAIN-SUFFIX,log3-applog-lf.fqnovel.com,REJECT-DROP
+- DOMAIN-SUFFIX,rtlog5-applog-lf.fqnovel.com,REJECT-DROP
+- DOMAIN-SUFFIX,rtlog3-applog-lf.fqnovel.com,REJECT-DROP
+- DOMAIN-SUFFIX,mon11-misc-lf.fqnovel.com,REJECT-DROP
+- DOMAIN-SUFFIX,mon3-misc-lf.fqnovel.com,REJECT-DROP
+- DOMAIN-SUFFIX,comfylink.com,REJECT-DROP
+- DOMAIN-SUFFIX,ndcpp.com,REJECT-DROP
+- DOMAIN-SUFFIX,ydycdn.com,REJECT-DROP
+- DOMAIN-SUFFIX,wuchuyun.com,REJECT-DROP
+- DOMAIN-SUFFIX,xinqiucc.com,REJECT-DROP
+- DOMAIN-SUFFIX,qrstuvwxyzab.com,REJECT-DROP
+- DOMAIN-SUFFIX,jomoxc.com,REJECT-DROP
+- DOMAIN-SUFFIX,tracker.xiaomixiaoai.com,REJECT-DROP
+- DOMAIN-SUFFIX,aeventlog.beacon.qq.com,REJECT-DROP
+- DOMAIN-SUFFIX,jinritemai.com,REJECT-DROP
+- DOMAIN-SUFFIX,ecombdapi.com,REJECT-DROP
+- DOMAIN-SUFFIX,ecombdimg.com,REJECT-DROP
+# Community selected ad endpoints
+- DOMAIN-SUFFIX,ad-api.4pyun.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad-cdn.qingting.fm,REJECT-DROP
+- DOMAIN-SUFFIX,ad-cmp.hismarttv.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad-download.hismarttv.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad-files.4pyun.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad-scope.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad-scope.com.cn,REJECT-DROP
+- DOMAIN-SUFFIX,ad-sdk-config.youdao.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad-splash-tracking.hktvmall.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad-splash.hktvmall.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad.12306.cn,REJECT-DROP
+- DOMAIN-SUFFIX,ad.51wnl.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad.api.3g.youku.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad.bn.netease.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad.bwton.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad.cctv.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad.cyapi.cn,REJECT-DROP
+- DOMAIN-SUFFIX,ad.doubleclick.net,REJECT-DROP
+- DOMAIN-SUFFIX,ad.duoduo.link,REJECT-DROP
+- DOMAIN-SUFFIX,ad.gameley.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad.hpplay.cn,REJECT-DROP
+- DOMAIN-SUFFIX,ad.iot.360.cn,REJECT-DROP
+- DOMAIN-SUFFIX,ad.jia.360.cn,REJECT-DROP
+- DOMAIN-SUFFIX,ad.life.360.cn,REJECT-DROP
+- DOMAIN-SUFFIX,ad.maoyan.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad.partner.gifshow.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad.player.baidu.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad.qingting.fm,REJECT-DROP
+- DOMAIN-SUFFIX,ad.qq.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad.richmob.cn,REJECT-DROP
+- DOMAIN-SUFFIX,ad.shenshiads.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad.shunchangzhixing.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad.tencentmusic.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad.v3mh.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad.winrar.com.cn,REJECT-DROP
+- DOMAIN-SUFFIX,ad.ximalaya.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad.xunkids.com,REJECT-DROP
+- DOMAIN-SUFFIX,ad4.sina.com.cn,REJECT-DROP
+- DOMAIN-SUFFIX,adlog.vivo.com.cn,REJECT-DROP
+- DOMAIN-SUFFIX,ads-api-o.api.leiniao.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads-api.twitter.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads-img-al.xhscdn.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads-img-bak.xhscdn.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads-img-qc.xhscdn.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads-marketing-vivofs.vivo.com.cn,REJECT-DROP
+- DOMAIN-SUFFIX,ads-sdk-api.ranfenghd.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads-shopping.shouqianba.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads-video-al.xhscdn.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads-video-qc.xhscdn.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads.95516.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads.adfunlink.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads.auctions.yahoo.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads.cup.com.cn,REJECT-DROP
+- DOMAIN-SUFFIX,ads.finance.yahoo.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads.google.cn,REJECT-DROP
+- DOMAIN-SUFFIX,ads.huan.tv,REJECT-DROP
+- DOMAIN-SUFFIX,ads.huantest.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads.icloseli.cn,REJECT-DROP
+- DOMAIN-SUFFIX,ads.inmobi.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads.ishansong.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads.linkedin.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads.pinterest.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads.pubmatic.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads.raidrive.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads.servebom.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads.service.kugou.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads.v3mh.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads.youtube.com,REJECT-DROP
+- DOMAIN-SUFFIX,ads.zhinengxiyifang.cn,REJECT-DROP
+- DOMAIN-SUFFIX,adserver.unityads.unity3d.com,REJECT-DROP
+- DOMAIN-SUFFIX,adservice.google.com,REJECT-DROP
+- DOMAIN-SUFFIX,adservice.sigmob.cn,REJECT-DROP
+- DOMAIN-SUFFIX,adserviceretry.kugou.com,REJECT-DROP
+- DOMAIN-SUFFIX,adtrack.quark.cn,REJECT-DROP
+- DOMAIN-SUFFIX,adtracker.adfunlink.com,REJECT-DROP
+- DOMAIN-SUFFIX,adtracker.medproad.com,REJECT-DROP
+- DOMAIN-SUFFIX,adx-ad.smart-tv.cn,REJECT-DROP
+- DOMAIN-SUFFIX,adx-api.jinmo.tech,REJECT-DROP
+- DOMAIN-SUFFIX,adx-bj-req.anythinktech.com,REJECT-DROP
+- DOMAIN-SUFFIX,adx-bj.anythinktech.com,REJECT-DROP
+- DOMAIN-SUFFIX,adx-cn.anythinktech.com,REJECT-DROP
+- DOMAIN-SUFFIX,adx-drcn.op.dbankcloud.cn,REJECT-DROP
+- DOMAIN-SUFFIX,adx-open-service.youku.com,REJECT-DROP
+- DOMAIN-SUFFIX,adx-os.anythinktech.com,REJECT-DROP
+- DOMAIN-SUFFIX,adx-os.bridgeoos.com,REJECT-DROP
+- DOMAIN-SUFFIX,adx-saas.advlion.com,REJECT-DROP
+- DOMAIN-SUFFIX,adx-strategy-api-cn.statisticslinks.com,REJECT-DROP
+- DOMAIN-SUFFIX,adx.ads.heytapmobi.com,REJECT-DROP
+- DOMAIN-SUFFIX,adx.ads.oppomobile.com,REJECT-DROP
+- DOMAIN-SUFFIX,adx.anythinktech.com,REJECT-DROP
+- DOMAIN-SUFFIX,adx.appsdk.com.cn,REJECT-DROP
+- DOMAIN-SUFFIX,adx.sogaha.cn,REJECT-DROP
+- DOMAIN-SUFFIX,adx.tuia.cn,REJECT-DROP
+- DOMAIN-SUFFIX,adx.adwangmai.com,REJECT-DROP
+- MATCH,DIRECT
