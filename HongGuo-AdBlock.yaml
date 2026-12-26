@@ -1,4 +1,4 @@
-# Android AdBlock V4.0 - scoped upstream auto-sync
+# Android AdBlock V4.1 - scoped upstream auto-sync + mini-game CDN test
 # Mihomo sniffer enabled; existing domain rules retained.
 # Source: https://github.com/abclq/home-dns-adblock (MIT)
 # Static APK analysis identified these ad-related domains; runtime use is not fully verified.
@@ -247,6 +247,8 @@ rules:
 - DOMAIN-SUFFIX,adx.sogaha.cn,REJECT-DROP
 - DOMAIN-SUFFIX,adx.tuia.cn,REJECT-DROP
 - DOMAIN-SUFFIX,adx.adwangmai.com,REJECT-DROP
+# V4.1 targeted mini-game resource CDN test (observed DIRECT on 2026-12-26)
+- DOMAIN-REGEX,^lf[0-9]+-stark-cdn\.bdgp\.cc$,REJECT-DROP
 # BEGIN V4.0 AUTO-SYNC (generated; do not edit)
 - DOMAIN,api-access.pangolin-sdk-toutiao3.com,REJECT-DROP
 - DOMAIN,api-access.pangolin-sdk-toutiao4.com,REJECT-DROP
