@@ -1,4 +1,4 @@
-# Android AdBlock V4.1 - scoped upstream auto-sync + mini-game CDN test
+# Android AdBlock V4.2 - single-host Polaris retry test
 # Mihomo sniffer enabled; existing domain rules retained.
 # Source: https://github.com/abclq/home-dns-adblock (MIT)
 # Static APK analysis identified these ad-related domains; runtime use is not fully verified.
@@ -115,6 +115,8 @@ rules:
 - DOMAIN-KEYWORD,leads-fe,REJECT-DROP
 - DOMAIN-SUFFIX,ecomuser.snssdk.com,REJECT-DROP
 - DOMAIN-SUFFIX,byteurl.cn,REJECT-DROP
+# V4.2 controlled test: exact host REJECT; all other Polaris hosts retain REJECT-DROP.
+- DOMAIN,polaris5-normal-lq.zijieapi.com,REJECT
 - DOMAIN-REGEX,^polaris[0-9]*-.*\.(zijieapi|snssdk|fqnovel|amemv)\.com$,REJECT-DROP
 - DOMAIN-REGEX,^klink[0-9]*-.*\.(amemv|zijieapi|snssdk|fqnovel)\.com$,REJECT-DROP
 - DOMAIN-SUFFIX,activity-ag.awemeughun.com,REJECT-DROP
