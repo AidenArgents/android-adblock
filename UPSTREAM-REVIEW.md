@@ -7,11 +7,11 @@
 | 来源 | 范围内域名数 |
 |---|---:|
 | [home](https://raw.githubusercontent.com/abclq/home-dns-adblock/main/dist/adguard-dns.txt) | 48 |
-| [awa](https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt) | 46 |
+| [awa](https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt) | 47 |
 | [cats](https://raw.githubusercontent.com/Cats-Team/AdRules/main/adrules_domainset.txt) | 77 |
 | [proxy](https://raw.githubusercontent.com/GooseAIAgent/ProxyRule/main/QuantumultX/hongguo-ads/hongguo-ads.list) | 26 |
 
-去重后 142 个域名；已拦截 71 个；自动新增 5 个；待审核 66 个。
+去重后 143 个域名；已拦截 72 个；自动新增 5 个；待审核 66 个。
 
 ## 自动新增（精确域名）
 
