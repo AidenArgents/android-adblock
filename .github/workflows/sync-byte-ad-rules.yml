@@ -1,10 +1,13 @@
-name: Sync scoped ByteDance ad rules
+name: Sync and verify subscription release
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
+      - HongGuo-AdBlock.yaml
+      - VERSION.txt
       - scripts/sync_upstream.py
+      - scripts/publish_subscription.py
       - .github/workflows/sync-byte-ad-rules.yml
   schedule:
     - cron: '17 22 * * *'
@@ -14,19 +17,28 @@ concurrency:
   group: scoped-byte-ad-sync
   cancel-in-progress: false
 jobs:
-  sync:
+  sync-and-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
-      - name: Sync and validate
+        with:
+          ref: main
+      - name: Sync and validate daily upstream rules
+        if: github.event_name != 'push'
         run: python3 scripts/sync_upstream.py
+      - name: Stamp visible version and manifest
+        run: python3 scripts/publish_subscription.py stamp
       - name: Commit only changed generated files
         run: |
           git diff --check
-          git add HongGuo-AdBlock.yaml UPSTREAM-REVIEW.md
+          git add HongGuo-AdBlock.yaml UPSTREAM-REVIEW.md VERSION.txt
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "V4.0: sync scoped ByteDance rules"
+          git commit -m "Sync scoped rules and stamp subscription revision"
           git push
+      # GITHUB_TOKEN pushes do not start another push-triggered workflow.
+      # Purge and verify here, whether changes come from a human or this workflow.
+      - name: Purge and verify fixed Fastly and Gcore subscription URLs
+        run: python3 scripts/publish_subscription.py verify
