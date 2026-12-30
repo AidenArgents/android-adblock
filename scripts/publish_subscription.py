@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stamp a visible config fingerprint, purge jsDelivr, and verify both fixed URLs."""
+"""Stamp a visible config fingerprint and verify fixed origin and CDN URLs."""
 import argparse
 import gzip
 import hashlib
@@ -18,6 +18,7 @@ END = "# END AUTO VERSION DISPLAY"
 SLOT = "proxy-groups: []"
 PATH = "/gh/AidenArgents/android-adblock@main/HongGuo-AdBlock.yaml"
 MIRRORS = {
+    "GitHub origin": "https://raw.githubusercontent.com/AidenArgents/android-adblock/main/HongGuo-AdBlock.yaml",
     "Fastly": "https://fastly.jsdelivr.net" + PATH,
     "Gcore": "https://gcore.jsdelivr.net" + PATH,
 }
@@ -128,6 +129,6 @@ def main():
         if original != expected or VERSION.read_text(encoding="utf-8") != manifest:
             raise SystemExit("Configuration version marker is stale; stamp before publishing")
         if not verify(CONFIG.read_bytes(), label):
-            raise SystemExit("Fixed subscription CDN is not current; review failed release check")
+            raise SystemExit("One or more fixed subscription URLs are not current; review release check")
 if __name__ == "__main__":
     main()
