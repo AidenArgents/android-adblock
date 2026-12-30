@@ -22,9 +22,10 @@ jobs:
           origin='https://raw.githubusercontent.com/AidenArgents/android-adblock/main/HongGuo-AdBlock.yaml'
           cdn='https://cdn.jsdelivr.net/gh/AidenArgents/android-adblock@main/HongGuo-AdBlock.yaml'
           fastly='https://fastly.jsdelivr.net/gh/AidenArgents/android-adblock@main/HongGuo-AdBlock.yaml'
+          gcore='https://gcore.jsdelivr.net/gh/AidenArgents/android-adblock@main/HongGuo-AdBlock.yaml'
           printf 'Expected: %s\n' "$(cat VERSION.txt)"
           result=1
-          for name in origin cdn fastly; do
+          for name in origin cdn fastly gcore; do
             url="${!name}"
             printf '\n--- %s: %s ---\n' "$name" "$url"
             if curl -fsSL --max-time 20 --compressed -A "$ua" -H 'Accept-Encoding: gzip' -H 'Connection: close' -D "$RUNNER_TEMP/$name.headers" -o "$RUNNER_TEMP/$name.yaml" "$url"; then
