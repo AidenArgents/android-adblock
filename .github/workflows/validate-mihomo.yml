@@ -1,0 +1,54 @@
+name: Validate loaded Mihomo configuration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - HongGuo-AdBlock.yaml
+      - .github/workflows/validate-mihomo.yml
+permissions:
+  contents: read
+jobs:
+  core-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned official Mihomo binary
+        run: |
+          curl -fsSL --retry 2 --max-time 90 'https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-linux-amd64-compatible-v1.19.34.gz' -o "$RUNNER_TEMP/mihomo.gz"
+          echo "2763f5b414527f7baf6dc57e3f82f3ab561eedf34bfd7c2f2cde1f7e592efe06  $RUNNER_TEMP/mihomo.gz" | sha256sum -c -
+          gzip -dc "$RUNNER_TEMP/mihomo.gz" > "$RUNNER_TEMP/mihomo"
+          chmod +x "$RUNNER_TEMP/mihomo"
+      - name: Validate and load actual published configuration
+        run: |
+          mkdir -p "$RUNNER_TEMP/mihomo-data"
+          cp HongGuo-AdBlock.yaml "$RUNNER_TEMP/config.yaml"
+          printf '\nexternal-controller: 127.0.0.1:19090\n' >> "$RUNNER_TEMP/config.yaml"
+          "$RUNNER_TEMP/mihomo" -t -d "$RUNNER_TEMP/mihomo-data" -f "$RUNNER_TEMP/config.yaml"
+          "$RUNNER_TEMP/mihomo" -d "$RUNNER_TEMP/mihomo-data" -f "$RUNNER_TEMP/config.yaml" > "$RUNNER_TEMP/core.log" 2>&1 &
+          PID=$!
+          trap 'kill "$PID" 2>/dev/null || true; cat "$RUNNER_TEMP/core.log"' EXIT
+          for attempt in $(seq 1 20); do
+            if curl -fsS --max-time 2 http://127.0.0.1:19090/proxies > "$RUNNER_TEMP/proxies.json"; then break; fi
+            sleep 1
+          done
+          curl -fsS --max-time 5 http://127.0.0.1:19090/configs > "$RUNNER_TEMP/configs.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])
+          proxies=json.loads((p/"proxies.json").read_text())["proxies"]
+          config=json.loads((p/"configs.json").read_text())
+          label="红果规则 "+Path("VERSION.txt").read_text().strip()
+          print("Mode:",config["mode"])
+          print("Loaded groups:",[name for name,v in proxies.items() if v.get("type")=="Selector"])
+          print("GLOBAL members:",proxies["GLOBAL"].get("all"))
+          assert config["mode"].lower()=="rule"
+          g=proxies[label]
+          print("Version group:",g)
+          assert g["type"]=="Selector" and g["all"]==["DIRECT"] and g["now"]=="DIRECT"
+          assert not g.get("hidden",False)
+          assert label in proxies["GLOBAL"]["all"]
+          print("PASS: visible version selector is loaded and included in GLOBAL, with only DIRECT")
+          PY
