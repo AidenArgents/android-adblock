@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Stamp a visible config fingerprint, purge jsDelivr, and verify both fixed URLs."""
 import argparse
+import gzip
 import hashlib
+import io
 import os
 import re
 import time
@@ -20,6 +22,9 @@ MIRRORS = {
     "Gcore": "https://gcore.jsdelivr.net" + PATH,
 }
 PURGE = "https://purge.jsdelivr.net" + PATH
+RELEASE_UA = "HongGuo-AdBlock-release-check/1.0"
+ANDROID_UA = "ClashMetaForAndroid/2.11.37.Meta"
+MAX_BODY = 1_000_000
 
 def stamp(text):
     """Hash the actual config without the generated, non-routing display group."""
@@ -41,31 +46,52 @@ def stamp(text):
         "  proxies:", "  - DIRECT", "  hidden: false", END])
     return text.replace(SLOT, group, 1), label
 
-def fetch(url):
-    req = Request(url, headers={"User-Agent": "HongGuo-AdBlock-release-check/1.0"})
+def fetch(url, user_agent=RELEASE_UA, android=False):
+    headers = {"User-Agent": user_agent}
+    if android:
+        # Match the CMFA v2.11.37 downloader UA and Go HTTP transport headers.
+        headers.update({"Accept-Encoding": "gzip", "Connection": "close"})
+    req = Request(url, headers=headers)
     with urlopen(req, timeout=15) as response:
-        data = response.read(1_000_001)
-    if len(data) > 1_000_000:
+        data = response.read(MAX_BODY + 1)
+        encoding = response.headers.get("Content-Encoding", "").lower()
+        if android:
+            print("Android response:", response.status, "Age:", response.headers.get("Age", "-"),
+                  "ETag:", response.headers.get("ETag", "-"),
+                  "encoding:", encoding or "identity", "cache:", response.headers.get("X-Cache", "-"), flush=True)
+    if len(data) > MAX_BODY:
         raise ValueError("oversize CDN response")
+    if encoding == "gzip":
+        with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:
+            data = stream.read(MAX_BODY + 1)
+        if len(data) > MAX_BODY:
+            raise ValueError("oversize decoded CDN response")
     return data
 
-def verify(expected, label, fetcher=fetch, sleeper=time.sleep):
+
+def fetch_android(url):
+    return fetch(url, ANDROID_UA, android=True)
+
+def verify(expected, label, fetcher=fetch, sleeper=time.sleep, android_fetcher=fetch_android):
     """Exact-byte comparison avoids success based only on an HTTP 200."""
     results = {}
     for i, delay in enumerate((0, 20, 40, 80, 120)):
         if delay:
             sleeper(delay)
         results = {}
-        for name, url in MIRRORS.items():
-            try:
-                actual = fetcher(url)
-                ok = actual == expected
-                found = re.search(rb"V\d+(?:\.\d+)+-[0-9A-F]{8}", actual)
-                detail = found.group(0).decode() if found else "unknown/older configuration"
-                results[name] = (ok, detail)
-            except Exception as exc:
-                results[name] = (False, str(exc)[:250])
-            print(f"{name}: {'verified' if results[name][0] else 'not ready'} ({results[name][1]})", flush=True)
+        for endpoint, url in MIRRORS.items():
+            for client, request in (("release check", fetcher), ("CMFA 2.11.37", android_fetcher)):
+                name = endpoint + " / " + client
+                try:
+                    actual = request(url)
+                    ok = actual == expected
+                    found = re.search(rb"V\d+(?:\.\d+)+-[0-9A-F]{8}", actual)
+                    legacy = re.search(rb"^# Android AdBlock (V\d+(?:\.\d+)+)\b", actual)
+                    detail = found.group(0).decode() if found else (legacy.group(1).decode() if legacy else "unknown configuration")
+                    results[name] = (ok, detail)
+                except Exception as exc:
+                    results[name] = (False, str(exc)[:250])
+                print(f"{name}: {'verified' if results[name][0] else 'not ready'} ({results[name][1]})", flush=True)
         if all(ok for ok, _ in results.values()):
             break
         # The origin may remain stale temporarily. Recheck before a second purge.
