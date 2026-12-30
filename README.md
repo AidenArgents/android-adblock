@@ -1,3 +1,12 @@
+# 当前订阅版本（唯一准确信息）
+
+- [查看最新版本号 VERSION.txt](VERSION.txt)；每次实际配置发生变化，后缀构建指纹会自动变化。
+- Clash 更新订阅后，到「代理 / Proxies」页面查看 `红果规则 V4.5-XXXXXXXX`（具体编号以 VERSION.txt 为准）。该展示组只有 DIRECT 且不参与路由；保持 Rule 模式。不同客户端的界面显示可能不同，也可以查看 YAML 文件头及版本组。
+- 原长期订阅不变：Fastly `https://fastly.jsdelivr.net/gh/AidenArgents/android-adblock@main/HongGuo-AdBlock.yaml`；Gcore `https://gcore.jsdelivr.net/gh/AidenArgents/android-adblock@main/HongGuo-AdBlock.yaml`。
+- 每次配置提交及每日同步后，自动刷新 jsDelivr 缓存并逐一验证两个订阅地址返回的文件与 GitHub 当前配置完全一致。[发布核验记录](https://github.com/AidenArgents/android-adblock/actions/workflows/sync-byte-ad-rules.yml)。如果 CDN 未刷新，工作流标记失败，不把 HTTP 200 当成发布成功。
+- 长期备用地址（GitHub 直连，能否访问取决于当地网络）：`https://raw.githubusercontent.com/AidenArgents/android-adblock/main/HongGuo-AdBlock.yaml`。
+- V4.5 专项：仅增加版本显示与发布校验，保留 V4.4 广告拦截策略、Polaris DROP、全部白名单和 INFO 日志。以下为历史记录。
+
 ## Repeated-request finding (V3.0)
 
 The production rules for the observed `polaris*` and `ads3-normal-*` ad endpoints already use `REJECT-DROP`. This changes how each matched connection is handled; it does **not** control the app's retry schedule. If the app continues submitting the same hostname every 30–65 seconds, Clash cannot safely stop that app-level timer with another REJECT/DROP rule. Do not add broader DNS overrides solely to reduce connection-log counts.
