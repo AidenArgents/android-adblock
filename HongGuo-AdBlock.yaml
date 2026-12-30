@@ -1,4 +1,4 @@
-# Android AdBlock V4.4 - scoped full-screen mini-game video CDN test
+# Android AdBlock V4.5 - verified subscription release and visible version
 # Mihomo sniffer enabled; existing domain rules retained.
 # Source: https://github.com/abclq/home-dns-adblock (MIT)
 # Static APK analysis identified these ad-related domains; runtime use is not fully verified.
@@ -29,7 +29,14 @@ proxies:
   type: socks5
   server: 127.0.0.1
   port: 1
-proxy-groups: []
+# BEGIN AUTO VERSION DISPLAY
+proxy-groups:
+- name: "红果规则 V4.5-78B75F93"
+  type: select
+  proxies:
+  - DIRECT
+  hidden: false
+# END AUTO VERSION DISPLAY
 # Community-derived rules: GPL-3.0, modified selection from TG-Twilight/AWAvenue-Ads-Rule; see licenses/AWAvenue-GPL-3.0.txt
 # Specialized source: abclq/home-dns-adblock
 rules:
