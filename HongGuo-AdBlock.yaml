@@ -1,4 +1,4 @@
-# Android AdBlock V4.3 - restore Polaris DROP after burst retry test
+# Android AdBlock V4.4 - scoped full-screen mini-game video CDN test
 # Mihomo sniffer enabled; existing domain rules retained.
 # Source: https://github.com/abclq/home-dns-adblock (MIT)
 # Static APK analysis identified these ad-related domains; runtime use is not fully verified.
@@ -250,6 +250,8 @@ rules:
 - DOMAIN-SUFFIX,adx.adwangmai.com,REJECT-DROP
 # V4.1 targeted mini-game resource CDN test (observed DIRECT on 2026-12-26)
 - DOMAIN-REGEX,^lf[0-9]+-stark-cdn\.bdgp\.cc$,REJECT-DROP
+# V4.4 test: exact video CDN host observed beside mini-game SDK requests on 2026-12-30.
+- DOMAIN,v11-cold1.douyinvod.com,REJECT-DROP
 # BEGIN V4.0 AUTO-SYNC (generated; do not edit)
 - DOMAIN,api-access.pangolin-sdk-toutiao3.com,REJECT-DROP
 - DOMAIN,api-access.pangolin-sdk-toutiao4.com,REJECT-DROP
